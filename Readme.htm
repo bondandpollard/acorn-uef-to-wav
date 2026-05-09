@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+		
+		<title>FreeUEF (win32) v0.9 Readme</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"></head>
+
+	<body bgcolor="#ffffff" text="#000000">
+		<b><font size="+2">FreeUEF (win32) v0.9 Readme</font></b>
+	<p>
+
+by <a href="mailto:ThomasHarte@lycos.co.uk">Thomas Harte</a>, 2004
+
+	</p><p>
+
+<a name="toc"><b>Table of Contents</b><br></a>
+<a href="#intro">Introduction</a><br>
+<a href="#usage">Usage</a><br>
+<a href="#nonwin32">Future Availability for non-Windows Users</a><br>
+<a href="#technical">Technical Aspects</a><br>
+
+	</p><p><table width="100%"><tbody>
+	<tr><td bgcolor="#ffff40">
+		<a name="intro"><b><font size="+1">Introduction</font></b></a>
+	</td></tr><tr><td><p>
+
+Welcome to the Windows GUI version of FreeUEF - a tool for releasing tape data stored in UEF files back into the wild via your soundcard or via conversion to .wav.
+
+	</p><p>
+
+FreeUEF fully supports all tape elements of the UEF 0.10 specification subject to the notes on internal counter sizes in the <a href="#technical">technical aspects</a> section, which shouldn't affect any real world files. It is therefore the perfect complement to any files downloaded from Acorn Preservation or <a href="http://www.stairwaytohell.com">The Stairway to Hell</a>.
+
+	</p><p>
+
+This is only v0.9 of FreeUEF. That reflects its current, relatively untested state. Please send bug reports to the email at the top of this document.
+		
+	</p><p><a href="#toc">Return to table of contents</a></p><p></p>
+	<tr><td bgcolor="#ffff40">
+		<a name="usage"><b><font size="+1">Usage</font></b></a>
+	</td></tr><tr><td><p>
+
+Launch FreeUEF by double clicking its icon. You will be presented with a dialogue box in which the only changeable options are a small text line for 'Input File' and a tick box for 'Output to File'.
+
+	</p><p>
+
+Click the ellipsis ('...') button next to 'Input File' to bring up a standard Windows Open dialogue. Use this to locate the UEF you want to convert to free. Alternatively type the name of the UEF (including full path) into the text box to the left of the ellipsis button.
+
+	</p><p>
+
+It is also possible to complete this detail by draging and dropping UEF files into the FreeUEF window.
+
+	</p><p>
+
+If you merely wish to output the UEF through your computer speakers or sound output, now simply click 'Play' in the bottom right. The computer will output the UEF file and then stop. During this time, the progress bar at the bottom of the window will give a visual impression of FreeUEF's progression through the file.
+
+	</p><p>
+
+When you click 'Play', the 'Creator' box, below 'Input File' is filled in with the relevant detail.
+
+	</p><p>
+
+While the UEF is playing, the 'Play' button is disabled and the 'Stop' button enabled. Pressing 'Stop' at any time will cause FreeUEF to cease its output and return to the start of the file.
+
+	</p><p>
+
+To output to a .wav file instead of your computer's sound output, click the 'Output to File' box. The 'Output File' box immediately below will become highlighted. Use it in exactly the same way as 'Input File' to select a target .wav file.
+
+	</p><p>
+
+All other buttons will function in the same manner, but audio will be written to the selected .wav file rather than an audible output target.
+
+	</p><p>
+
+FreeUEF outputs mono 8bit audio at 44100Hz. This is an incredibly common format and should be supported by all computers capable of running Windows 95 or above. Be warned though that .wav files will be substantially larger than their UEF equivalents.
+
+	</p><p>
+
+For example, Chuckie Egg as encoded by MakeUEF 0.3 occupies 7.99kb as a UEF and lasts for just over two minutes, but grows to 5.24mb if converted to a .wav. The BBC Micro welcome tape as encoded by Greg Cook's kleen | bitparse | writeuef toolset occupies 51kb as a UEF and lasts for almost 20 minutes. When converted to .wav it occupies 50.4mb.
+
+	</p><p><a href="#toc">Return to table of contents</a></p><p></p>
+	<tr><td bgcolor="#ffff40">
+		<a name="nonwin32"><b><font size="+1">Future Availability for non-Windows Users</font></b></a>
+	</td></tr><tr><td><p>
+
+FreeUEF uses a pre-release version of a new UEF media access library which I hope to make public in the short to medium term. Once this is complete it should be trivial to reproduce FreeUEF on any other platform. The desirability of MacOS and Linux/X ports is accepted. In the meantime, a java solution in UEFReader and jlGui is recommended for users of those platforms.
+
+	</p><p><a href="#toc">Return to table of contents</a></p><p></p>
+	</td></tr><tr><td bgcolor="#ffff40">
+		<a name="technical"><b><font size="+1">Technical Aspects</font></b></a>
+	</tr><tr><td>
+
+FreeUEF imposes some limits on the UEF files it can correctly reproduce. All internal time measurements are done according to a 2Mhz timer, and time counts for individual UEF encoded chunks are 32bit. Therefore, no individual chunk may exceed 35 minutes and 47 seconds in length. To put that in perspective, the Electron tape hardware can store over 251kb of data in that period.
+
+	</p><p>
+
+The position within a UEF file is stored as a 64bit number. Therefore, the longest supported UEF file is just beyond 292 and 1/4 centuries. In that time the Electron tape hardware can store over 1,006 terrabytes of data.
+
+	</p><p>
+
+At present FreeUEF silently ignores any chunks within the UEF that appear malformed. It therefore probably has limited use as a tool for validity testing of UEFs, although the ability to visually check the output through .wav editors is helpful. An option for verbose reporting of any UEF errors will grow in a later version.
+
+	</p><p><a href="#toc">Return to table of contents</a></p>
+	</td></tr></tbody></table>
+
+</body></html>
